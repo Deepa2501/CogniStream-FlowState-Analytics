@@ -1,7 +1,13 @@
 
 import DashboardLayout from "./components/layout/DashboardLayout";
 import KPICard from "./components/dashboard/KPICard";
+
+import FocusTrendChart from "./components/charts/FocusTrendChart";
+import ActivityDistributionChart from "./components/charts/ActivityDistributionChart";
+import WorkflowActivityChart from "./components/charts/WorkflowActivityChart";
+
 import mockKPIData from "./data/mockKPIData";
+
 import "./App.css";
 
 function App() {
@@ -35,6 +41,26 @@ function App() {
 
         <p className="demo-notice">
           * Demo data for preview purposes only.
+        </p>
+      </section>
+
+      <section className="charts-section">
+        <div className="section-heading">
+          <h2>Analytics & Trends</h2>
+          <p>Visual insights into your developer workflow</p>
+        </div>
+
+        <div className="charts-grid">
+          <FocusTrendChart />
+          <ActivityDistributionChart />
+        </div>
+
+        <div className="workflow-chart">
+          <WorkflowActivityChart />
+        </div>
+
+        <p className="demo-notice">
+          * All chart values are illustrative demo data.
         </p>
       </section>
     </DashboardLayout>
