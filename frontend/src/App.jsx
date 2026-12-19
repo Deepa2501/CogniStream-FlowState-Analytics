@@ -1,6 +1,9 @@
 
+import { useMemo, useState } from "react";
+
 import DashboardLayout from "./components/layout/DashboardLayout";
 import KPICard from "./components/dashboard/KPICard";
+import DashboardFilters from "./components/filters/DashboardFilters";
 
 import FocusTrendChart from "./components/charts/FocusTrendChart";
 import ActivityDistributionChart from "./components/charts/ActivityDistributionChart";
@@ -8,9 +11,47 @@ import WorkflowActivityChart from "./components/charts/WorkflowActivityChart";
 
 import mockKPIData from "./data/mockKPIData";
 
+import {
+  focusTrendData,
+  activityDistributionData,
+  workflowActivityData,
+} from "./data/mockChartData";
+
 import "./App.css";
 
 function App() {
+  const [dateRange, setDateRange] = useState("7");
+  const [activityType, setActivityType] = useState("All");
+  const [dataSource, setDataSource] = useState("All");
+
+  const filteredFocusData = useMemo(() => {
+    return focusTrendData.slice(-Number(dateRange));
+  }, [dateRange]);
+
+  const filteredDistributionData = useMemo(() => {
+    return activityDistributionData.filter((item) => {
+      const matchesActivity =
+        activityType === "All" || item.activity === activityType;
+
+      const matchesSource =
+        dataSource === "All" || item.source === dataSource;
+
+      return matchesActivity && matchesSource;
+    });
+  }, [activityType, dataSource]);
+
+  const filteredWorkflowData = useMemo(() => {
+    return workflowActivityData.filter((item) => {
+      const matchesActivity =
+        activityType === "All" || item.activity === activityType;
+
+      const matchesSource =
+        dataSource === "All" || item.source === dataSource;
+
+      return matchesActivity && matchesSource;
+    });
+  }, [activityType, dataSource]);
+
   return (
     <DashboardLayout>
       <div className="welcome-section">
@@ -19,6 +60,15 @@ function App() {
           Your developer workflow intelligence dashboard is ready.
         </p>
       </div>
+
+      <DashboardFilters
+        dateRange={dateRange}
+        setDateRange={setDateRange}
+        activityType={activityType}
+        setActivityType={setActivityType}
+        dataSource={dataSource}
+        setDataSource={setDataSource}
+      />
 
       <section className="kpi-section">
         <div className="section-heading">
@@ -51,12 +101,20 @@ function App() {
         </div>
 
         <div className="charts-grid">
-          <FocusTrendChart />
-          <ActivityDistributionChart />
+          <FocusTrendChart
+            data={filteredFocusData}
+            dateRange={dateRange}
+          />
+
+          <ActivityDistributionChart
+            data={filteredDistributionData}
+          />
         </div>
 
         <div className="workflow-chart">
-          <WorkflowActivityChart />
+          <WorkflowActivityChart
+            data={filteredWorkflowData}
+          />
         </div>
 
         <p className="demo-notice">
