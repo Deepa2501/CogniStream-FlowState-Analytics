@@ -14,7 +14,8 @@
     "@remixicon/react": "^4.9.0",
     "@tremor/react": "^3.18.7",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "remixicon": "^4.9.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

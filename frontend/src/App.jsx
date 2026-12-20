@@ -1,5 +1,6 @@
-
+import InsightsPanel from "./components/insights/InsightsPanel";
 import { useMemo, useState } from "react";
+import "remixicon/fonts/remixicon.css";
 
 import DashboardLayout from "./components/layout/DashboardLayout";
 import KPICard from "./components/dashboard/KPICard";
@@ -120,9 +121,12 @@ function App() {
         <p className="demo-notice">
           * All chart values are illustrative demo data.
         </p>
-      </section>
+            </section>
+
+      {/* Developer Insights */}
+      <InsightsPanel />
+
     </DashboardLayout>
   );
 }
-
 export default App;
