@@ -1,0 +1,13 @@
+polars
+pandas
+numpy
+fastapi
+uvicorn[standard]
+pydantic
+sqlalchemy
+clickhouse-connect
+python-dotenv
+pydantic-settings
+httpx
+pytest
+pytest-cov
