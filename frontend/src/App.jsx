@@ -11,6 +11,7 @@ import ActivityDistributionChart from "./components/charts/ActivityDistributionC
 import WorkflowActivityChart from "./components/charts/WorkflowActivityChart";
 
 import mockKPIData from "./data/mockKPIData";
+import mockInsightsData from "./data/mockInsightsData";
 
 import {
   focusTrendData,
@@ -124,7 +125,7 @@ function App() {
             </section>
 
       {/* Developer Insights */}
-      <InsightsPanel />
+      <InsightsPanel data={mockInsightsData} />
 
     </DashboardLayout>
   );

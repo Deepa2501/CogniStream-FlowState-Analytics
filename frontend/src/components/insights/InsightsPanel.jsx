@@ -1,5 +1,5 @@
 
-import mockInsightsData from "../../data/mockInsightsData";
+
 
 const iconMap = {
   Productivity: "ri-line-chart-line",
@@ -8,7 +8,7 @@ const iconMap = {
   "Context Switching": "ri-node-tree",
 };
 
-const InsightsPanel = () => {
+const InsightsPanel = ({ data }) => {
   return (
     <section className="insights-section">
       <div className="section-heading">
@@ -17,7 +17,7 @@ const InsightsPanel = () => {
       </div>
 
       <div className="insights-grid">
-        {mockInsightsData.map((insight) => (
+        {data.map((insight) => (
           <article className="insight-card" key={insight.id}>
             <div className="insight-card-header">
               <div className="insight-icon">
