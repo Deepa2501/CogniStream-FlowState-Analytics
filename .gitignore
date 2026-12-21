@@ -1,11 +1,29 @@
-@"
+# Python
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE
 .idea/
 .vscode/
-"@ | Set-Content .gitignore -Encoding utf8
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store

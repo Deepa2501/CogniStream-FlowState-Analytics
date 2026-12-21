@@ -1,2 +1,13 @@
-﻿polars==2.2.0
+polars==2.2.0
+pandas
+numpy
+fastapi
+uvicorn[standard]
+pydantic
+sqlalchemy
+clickhouse-connect
+python-dotenv
+pydantic-settings
+httpx
 pytest==9.2.0
+pytest-cov
