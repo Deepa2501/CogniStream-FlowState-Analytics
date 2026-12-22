@@ -1,35 +1,75 @@
 
-const dailyFocusHours = [
-  4.2, 5.1, 4.8, 6.0, 5.5, 6.4, 5.8,
-  4.5, 5.3, 6.1, 4.9, 5.7, 6.2, 5.4,
-  4.7, 5.9, 6.3, 5.2, 4.6, 6.5, 5.6,
-  5.0, 6.1, 5.4, 4.8, 6.2, 5.7, 5.1,
-  6.4, 5.8,
+const activityTypes = [
+  {
+    activity: "Coding",
+    source: "GitHub",
+    baseHours: 3.2,
+    focusRatio: 0.95,
+  },
+  {
+    activity: "Meetings",
+    source: "Slack",
+    baseHours: 1.1,
+    focusRatio: 0,
+  },
+  {
+    activity: "Code Review",
+    source: "GitHub",
+    baseHours: 0.9,
+    focusRatio: 0.85,
+  },
+  {
+    activity: "Debugging",
+    source: "VS Code",
+    baseHours: 1.2,
+    focusRatio: 0.9,
+  },
+  {
+    activity: "Other",
+    source: "Jira",
+    baseHours: 0.6,
+    focusRatio: 0.2,
+  },
 ];
 
-export const focusTrendData = dailyFocusHours.map(
-  (focusHours, index) => ({
-    day: `Day ${index + 1}`,
-    focusHours,
-  })
-);
+// Generate 30 days of illustrative demo activity records
+export const activityRecords = Array.from(
+  { length: 30 },
+  (_, dayIndex) =>
+    activityTypes.map((type, activityIndex) => {
+      const variation =
+        ((dayIndex * 7 + activityIndex * 3) % 9) / 10;
 
-export const activityDistributionData = [
-  { activity: "Coding", hours: 18, source: "GitHub" },
-  { activity: "Meetings", hours: 6, source: "Slack" },
-  { activity: "Code Review", hours: 5, source: "GitHub" },
-  { activity: "Debugging", hours: 4, source: "VS Code" },
-  { activity: "Other", hours: 3, source: "Jira" },
-];
+      const hours = Number(
+        (type.baseHours + variation).toFixed(2)
+      );
 
-export const workflowActivityData = [
-  { hour: "9 AM", activities: 12, source: "VS Code", activity: "Coding" },
-  { hour: "10 AM", activities: 18, source: "GitHub", activity: "Code Review" },
-  { hour: "11 AM", activities: 24, source: "VS Code", activity: "Coding" },
-  { hour: "12 PM", activities: 15, source: "Slack", activity: "Meetings" },
-  { hour: "1 PM", activities: 8, source: "Jira", activity: "Other" },
-  { hour: "2 PM", activities: 21, source: "VS Code", activity: "Debugging" },
-  { hour: "3 PM", activities: 26, source: "GitHub", activity: "Coding" },
-  { hour: "4 PM", activities: 19, source: "GitHub", activity: "Code Review" },
-  { hour: "5 PM", activities: 14, source: "Slack", activity: "Meetings" },
-];
+      const contextSwitches =
+        2 + ((dayIndex + activityIndex * 2) % 5);
+
+      const interruptions =
+        1 + ((dayIndex * 2 + activityIndex) % 4);
+
+      const flowScore = Math.min(
+        98,
+        65 + ((dayIndex * 3 + activityIndex * 5) % 30)
+      );
+
+      return {
+        id: `${dayIndex + 1}-${activityIndex + 1}`,
+        dateIndex: dayIndex + 1,
+        day: `Day ${dayIndex + 1}`,
+        hour: `${9 + activityIndex * 2} AM`,
+        activity: type.activity,
+        source: type.source,
+        hours,
+        focusHours: Number(
+          (hours * type.focusRatio).toFixed(2)
+        ),
+        activities: 5 + ((dayIndex + activityIndex * 4) % 22),
+        flowScore,
+        contextSwitches,
+        interruptions,
+      };
+    })
+).flat();
