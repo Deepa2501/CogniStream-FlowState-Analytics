@@ -278,4 +278,15 @@ Potential future enhancements include:
 
 *Measure the Flow. Understand the Friction. Improve the Workflow.*
 
+## 15. Data Ingestion and Privacy
+
+CogniStream uses a unified event schema to process developer activity from multiple sources.
+
+- GitHub: Commit activity metadata.
+- Jira: Issue and task activity.
+- Slack: Channel activity metadata without storing message content.
+- IDE: Synthetic application activity records.
+
+All activity sources are normalized into a common event structure for consistent downstream analytics.
+
 </p>
