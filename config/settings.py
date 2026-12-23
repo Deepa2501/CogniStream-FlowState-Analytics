@@ -9,7 +9,9 @@ class Settings(BaseSettings):
     CLICKHOUSE_HOST: str = "localhost"
     CLICKHOUSE_PORT: int = 8123
     CLICKHOUSE_DATABASE: str = "cognistream"
-
+    CLICKHOUSE_USER: str = "default"
+    CLICKHOUSE_PASSWORD: str = ""
+ 
     API_HOST: str = "127.0.0.1"
     API_PORT: int = 8000
 
