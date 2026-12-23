@@ -11,10 +11,11 @@ import ActivityDistributionChart from "./components/charts/ActivityDistributionC
 import WorkflowActivityChart from "./components/charts/WorkflowActivityChart";
 
 import InsightsPanel from "./components/insights/InsightsPanel";
-import mockInsightsData from "./data/mockInsightsData";
+import generateInsights from "./utils/generateInsights";
 import { activityRecords } from "./data/mockChartData";
 
 import "./App.css";
+
 
 function App() {
   const [dateRange, setDateRange] = useState("7");
@@ -25,8 +26,7 @@ function App() {
   const filteredRecords = useMemo(() => {
     return activityRecords.filter((item) => {
       const matchesDate =
-        item.dateIndex >
-        30 - Number(dateRange);
+        item.dateIndex > 30 - Number(dateRange);
 
       const matchesActivity =
         activityType === "All" ||
@@ -44,7 +44,13 @@ function App() {
     });
   }, [dateRange, activityType, dataSource]);
 
+  // Generate insights from filtered records
+  const filteredInsights = useMemo(() => {
+    return generateInsights(filteredRecords);
+  }, [filteredRecords]);
+
   // Calculate KPI metrics from filtered records
+
   const kpiMetrics = useMemo(() => {
     const totalFocusHours = filteredRecords.reduce(
       (total, item) => total + item.focusHours,
@@ -248,7 +254,7 @@ function App() {
         </p>
       </section>
 
-      <InsightsPanel data={mockInsightsData} />
+      <InsightsPanel data={filteredInsights} />
     </DashboardLayout>
   );
 }
