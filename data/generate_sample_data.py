@@ -23,7 +23,7 @@ def generate_events():
     events = []
     start_time = datetime.now(timezone.utc) - timedelta(days=1)
 
-    for source in EventSource:
+    for source_index, source in enumerate(EventSource):
         for i in range(30):
             source_name = source.value
 
@@ -31,7 +31,7 @@ def generate_events():
                 source=source,
                 event_type=EVENT_TYPES[source_name][i % len(EVENT_TYPES[source_name])],
                 actor_id=f"developer_{(i % 5) + 1}",
-                timestamp=start_time + timedelta(minutes=i * 10),
+                timestamp=start_time + timedelta(minutes=i * 10 + source_index * 2),
                 project_id="COGNISTREAM",
                 duration_seconds=300 if source_name == "ide" else None,
                 metadata={"synthetic": True}
