@@ -105,3 +105,35 @@ Unit tests cover session detection, focus-duration calculation, event counting, 
 Focus duration represents the time between the first and last recorded events in a detected session. It is an activity-pattern-based estimate, not a direct measurement of uninterrupted cognitive focus.
 
 Further analytics modules, including interruption detection and context-switching analysis, remain part of the development roadmap.
+### 8.5 Interruption Analytics — Implemented
+
+The Interruption Analytics Engine has been implemented using Python and Polars.
+
+Implemented capabilities:
+
+- Identifies Slack notification events as potential workflow interruptions.
+- Excludes ordinary Slack channel activity from interruption counts.
+- Reuses Flow-State session detection with a configurable inactivity threshold.
+- Associates notifications with their developer work sessions.
+- Calculates interruption counts per session and developer.
+- Calculates interruption frequency per hour of recorded session duration.
+- Handles empty datasets, missing columns, sessions without notifications, and zero-duration sessions.
+
+### 8.6 Synthetic Dataset Validation
+
+The engine was validated using the 120-event synthetic dataset.
+
+Validation results:
+
+- 30 detected work sessions across five developers.
+- 15 potential Slack notification interruptions.
+- 3 potential interruptions per developer.
+- 6 sessions per developer.
+- Average recorded session duration of 6 minutes.
+- 29 automated tests passed across the project.
+
+### 8.7 Responsible Interpretation
+
+A Slack notification is classified as a potential interruption, not proof of an actual distraction or cognitive disruption.
+
+Interruption frequency is an activity-based estimate calculated from notifications associated with detected sessions. Notifications outside a session's recorded activity boundaries are not assigned to that session.
