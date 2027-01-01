@@ -176,3 +176,57 @@ All 11 context-switching unit tests passed.
 Context switches represent observable transitions between development tools or projects. They do not directly measure cognitive disruption or mental workload.
 
 Context-switching tax is not currently calculated because reliable recovery-time data is not yet available. It remains a planned metric for future development.
+
+
+## 16. Unified Developer Workflow Analytics Engine
+
+The Unified Developer Workflow Analytics Engine combines the
+outputs of three independent analytics modules:
+
+- Flow-State Analytics
+- Interruption Analytics
+- Context-Switching Analytics
+
+### Objective
+
+Provide a consolidated session-level report that helps analyze
+developer productivity, focus duration, interruptions, and
+context-switching behavior.
+
+### Implementation
+
+Module: `analytics/workflow_analytics/workflow_analyzer.py`
+
+Function: `analyze_developer_workflow()`
+
+The engine reuses the existing analytics modules and merges
+their results using `actor_id` and `session_id`.
+
+### Output Metrics
+
+- Actor ID
+- Session ID
+- Session Start and End
+- Event Count
+- Focus Duration (minutes)
+- Interruption Count
+- Interruptions per Hour
+- Source Switch Count
+- Project Switch Count
+- Context Switch Count
+- Switch Details
+
+### Validation
+
+- Supports configurable session-gap thresholds.
+- Handles empty datasets.
+- Validates required input columns.
+- Fills missing interruption and context-switch metrics
+  with appropriate zero values.
+- Maintains consistent session-level output.
+
+### Testing
+
+Added `tests/test_workflow_analyzer.py` with 9 test cases.
+
+Full project test suite: 49 tests passed.
