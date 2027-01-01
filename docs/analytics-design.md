@@ -137,3 +137,42 @@ Validation results:
 A Slack notification is classified as a potential interruption, not proof of an actual distraction or cognitive disruption.
 
 Interruption frequency is an activity-based estimate calculated from notifications associated with detected sessions. Notifications outside a session's recorded activity boundaries are not assigned to that session.
+
+
+### 8.8 Context-Switching Analytics — Implemented
+
+The Context-Switching Analytics Engine has been implemented using Python and Polars.
+
+Implemented capabilities:
+
+- Detects transitions between development tools using consecutive event sources.
+- Detects project transitions when both previous and current project IDs are available.
+- Calculates source switch count, project switch count, and unique context switch count.
+- Counts a transition only once when both source and project change together.
+- Generates readable switch details showing previous and current source and project.
+- Reuses Flow-State session detection with a configurable inactivity threshold.
+- Prevents context switches from being counted across separate work sessions.
+- Handles null project IDs, empty datasets, missing columns, and invalid session thresholds.
+
+### 8.9 Testing and Validation
+
+The Context-Switching Analytics Engine is covered by 11 automated unit tests.
+
+Tests cover:
+
+- Source and project switch detection.
+- Unique context switch calculation.
+- Switch detail generation.
+- No-switch scenarios.
+- Session boundary handling.
+- Null project handling.
+- Empty datasets and missing required columns.
+- Invalid and custom session thresholds.
+
+All 11 context-switching unit tests passed.
+
+### 8.10 Responsible Interpretation
+
+Context switches represent observable transitions between development tools or projects. They do not directly measure cognitive disruption or mental workload.
+
+Context-switching tax is not currently calculated because reliable recovery-time data is not yet available. It remains a planned metric for future development.
